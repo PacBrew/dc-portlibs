@@ -3,7 +3,7 @@
 _commit=0cf006ebceede6107ba9b3adc88c2efeddb8a515
 
 pkgname=dc-GLdc
-pkgver=d694
+pkgver=a82c
 pkgrel=1
 pkgdesc='This is a partial implementation of OpenGL 1.2 for the SEGA Dreamcast for use with the KallistiOS SDK.'
 arch=('any')
