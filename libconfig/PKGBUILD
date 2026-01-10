@@ -1,7 +1,7 @@
 # Maintainer:  cpasjuste <cpasjuste@gmail.com>
 
 pkgname=dc-libconfig
-pkgver=1.7.3
+pkgver=1.8.2
 pkgrel=1
 pkgdesc='C/C++ Configuration File Library'
 arch=('any')
@@ -9,26 +9,20 @@ url="https://www.hyperrealm.com/libconfig/libconfig.html"
 license=('LGPL')
 options=(!strip libtool staticlibs)
 source=(
-  "https://github.com/hyperrealm/libconfig/releases/download/v$pkgver/libconfig-$pkgver.tar.gz"
-  "libconfig.patch"
+  "https://github.com/hyperrealm/libconfig/archive/refs/tags/v$pkgver.tar.gz"
 )
 sha256sums=(
-  '545166d6cac037744381d1e9cc5a5405094e7bfad16a411699bcff40bbb31ee7'
-  'SKIP'
+  '8e71983761b08c65b15b769b3ec1d980036c461fdfd415c7183378a4b3eac8f4'
 )
 makedepends=('dc-pkg-config')
 groups=('dc-portlibs')
-
-prepare() {
-  cd libconfig-$pkgver
-  patch --forward --strip=1 --input="${srcdir}/libconfig.patch"
-}
 
 build() {
   cd libconfig-$pkgver
 
   source /opt/pacbrew/dc/dc-env
 
+  autoreconf --force --verbose --install
   ./configure --prefix="${DC_PREFIX}" --host=sh-elf \
     --disable-shared --enable-static \
     --disable-cxx --disable-examples --disable-tests
