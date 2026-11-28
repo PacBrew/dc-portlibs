@@ -2,7 +2,7 @@
 
 pkgname=dc-libconfig
 pkgver=1.8.2
-pkgrel=1
+pkgrel=2
 pkgdesc='C/C++ Configuration File Library'
 arch=('any')
 url="https://www.hyperrealm.com/libconfig/libconfig.html"
