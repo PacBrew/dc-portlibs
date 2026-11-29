@@ -1,17 +1,17 @@
 # Maintainer:  cpasjuste <cpasjuste@gmail.com>
 
-_commit=105e3253e2f60927b3cf91baf18a5d289e33a3eb
+_commit=d32a07cff0ce2954c8981b3e5092039e6e3b9776
 
 pkgname=dc-GLdc
-pkgver=1
-pkgrel=2
+pkgver=2
+pkgrel=1
 pkgdesc='This is a partial implementation of OpenGL 1.2 for the SEGA Dreamcast for use with the KallistiOS SDK.'
 arch=('any')
 url='https://gitlab.com/simulant/GLdc'
 license=('BSD 2')
 options=(!strip libtool staticlibs)
 source=("https://gitlab.com/simulant/GLdc/-/archive/$_commit/GLdc-$_commit.tar.gz")
-sha256sums=('27e4c664b833e3204e617bcc6838e1e168a3d7bd316036990e96117399059eaa')
+sha256sums=('db6194b1d3b5f1ae562bfd8793b6e53b134b0ba7814e2c2c3d14fda12f900762')
 makedepends=('dc-environment')
 groups=('dc-portlibs')
 
@@ -19,6 +19,14 @@ groups=('dc-portlibs')
 #  cd GLdc-$_commit
 #  git describe --abbrev=4 --always --tags
 #}
+
+prepare() {
+  cd GLdc-$_commit
+
+  # GLdc enables lto on libGL: build fat lto objects, so non lto builds
+  # (kos cmake toolchain debug builds use -fno-lto) can link libGL too
+  printf '\n# pacbrew: fat lto objects (non lto builds can link libGL)\ntarget_compile_options(GL PRIVATE -ffat-lto-objects)\n' >> CMakeLists.txt
+}
 
 build() {
   cd GLdc-$_commit
@@ -44,6 +52,7 @@ package() {
   
   install -d ${pkgdir}${DC_PREFIX_LIB}
   install -Dm 644 build/libGL.a -t ${pkgdir}${DC_PREFIX_LIB}
+  install -Dm 644 build/libGLU.a -t ${pkgdir}${DC_PREFIX_LIB}
 
   install -d ${pkgdir}${DC_PREFIX_INCLUDE}
   cp -r include/GL ${pkgdir}${DC_PREFIX_INCLUDE}
